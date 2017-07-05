@@ -830,7 +830,7 @@
   <joint type="revolute" name="tailPan">
         
     <origin xyz="0.0391 0.08298 0.1402" rpy="0 0 0"/>
-    <limit effort="1000.0" lower="-1.0472" upper="1.0472" velocity="4.4724"/>
+    <limit effort="1000.0" lower="-1.0472" upper="1.0472" velocity="0.1"/>
     <axis xyz="1 0 0"/>
     <parent link="body"/>
     <child link="tail_base"/>
@@ -881,7 +881,7 @@
   <joint type="revolute" name="tailTilt">
         
     <origin xyz="-0.025 0 0" rpy="0 0 0"/>
-    <limit effort="1000.0" lower="0" upper="0.2618" velocity="4.4724"/>
+    <limit effort="1000.0" lower="0" upper="0.2618" velocity="0.1"/>
     <axis xyz="0 1 0"/>
     <parent link="tail_base"/>
     <child link="tail"/>
