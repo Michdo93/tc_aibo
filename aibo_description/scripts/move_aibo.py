@@ -145,6 +145,8 @@ class AiboJointMover(object):
                               positions_list=aibo_joints_data.position)
         self.fill_in_initpos6(joint_name_list=aibo_joints_data.name,
                               positions_list=aibo_joints_data.position)
+        self.fill_in_initpos7(joint_name_list=aibo_joints_data.name,
+                              positions_list=aibo_joints_data.position)
 
 
     def fill_in_initpos1(self, joint_name_list, positions_list):
@@ -252,6 +254,19 @@ class AiboJointMover(object):
         for key, value in init1_dict.iteritems():
             self.INIT_POS_6[key] = value
 
+    def fill_in_initpos7(self, joint_name_list, positions_list):
+
+        self.INIT_POS_7 = dict(zip(joint_name_list, positions_list))
+
+        init1_dict = {"legRF1": 0, "legRF2": 0, "legRF3": 0,
+                      "legLF1": 0, "legLF2": 0, "legLF3": 0,
+                      "legRB1": 0, "legRB2": 0, "legRB3": 0,
+                      "legLB1": 0, "legLB2": 0, "legLB3": 0,
+                      "headPan": 0, "headTilt": 0, "neck_joint": 0
+                      }
+        for key, value in init1_dict.iteritems():
+            self.INIT_POS_7[key] = value
+
 
     def aibo_joints_callback(self, msg):
         """
@@ -314,7 +329,14 @@ class AiboJointMover(object):
         dif_angles = self.assertAlmostEqualAngles(clean_joint_reading, clean_value)
         similar = dif_angles <= error
 
-        return similar
+        print "ACTUAL JOINT VALUE ="+str(joint_reading)
+        print "DESIRED JOINT VALUE =" + str(value)
+        print "ACTUAL JOINT clean="+str(clean_joint_reading)
+        print "DESIRED JOINT clean="+str(clean_value)
+        print "dif_angles="+str(dif_angles)
+        print "similar=" + str(similar)
+
+        return similar, dif_angles
 
     def move_aibo_leg_joints(self, position_dict):
         """
@@ -370,41 +392,54 @@ class AiboJointMover(object):
         self.pub_legRF2_position.publish(legRF2)
         self.pub_legRF3_position.publish(legRF3)
 
-    def aibo_movement(self, movement_dictionary):
+    def generate_step_movement(self, movement_dictionary, angle_step):
+
+        finished = True
+        for key, value in movement_dictionary.iteritems():
+            print "@@@   Joint ="+str(key)
+            self.INIT_POS_7[key] = value
+            """
+            similar, dif_angles = self.aibo_check_continuous_joint_value(joint_name=key,
+                                                                         value=value,
+                                                                         error=0.1)
+            """
+            difference = value - self.aibo_joint_dictionary.get(key)
+            print "des value = " + str(value)
+            print "actual value = " + str(self.aibo_joint_dictionary.get(key))
+            print "DIFFERENCE = "+str(difference)
+            similar = abs(difference) <= 0.1
+            if not similar:
+                finished = False
+                if difference >= 0:
+                    print "DESIRED ANGLE IS BIGGER"
+                    increment = angle_step
+                else:
+                    print "DESIRED ANGLE IS SMALLER"
+                    increment = -angle_step
+            else:
+                print "SIMILAR NO INCREMENT"
+                increment = 0
+
+            final_value = self.aibo_joint_dictionary.get(key) + increment
+            print "FINAL VALUE = "+str(final_value)
+            self.aibo_desired_joint_dictionary[key] = final_value
+
+        return self.aibo_desired_joint_dictionary, finished
+
+    def aibo_movement(self, movement_dictionary, angle_step=0.1, step_frequency=10.0):
         """
         Move:
         :return:
         """
+        rate_interval = rospy.Rate(step_frequency)
+        movement_finished = False
+        while not movement_finished:
+            print "############ STEP ###############"
+            step_movement, movement_finished = self.generate_step_movement(movement_dictionary, angle_step)
+            if not movement_finished:
+                self.move_aibo_leg_joints(step_movement)
+            rate_interval.sleep()
 
-        self.move_aibo_leg_joints(movement_dictionary)
-
-        """
-        check_rate = 5.0
-        rate = rospy.Rate(check_rate)
-
-        while not (similar_upperlegM1 and similar_upperlegM2 and similar_upperlegM3 and similar_lowerlegM1 and similar_lowerlegM2 and similar_lowerlegM3):
-            self.move_aibo_all_joints(position_upperlegM1,
-                                       position_upperlegM2,
-                                       position_upperlegM3,
-                                       position_lowerlegM1,
-                                       position_lowerlegM2,
-                                       position_lowerlegM3)
-            similar_upperlegM1 = self.aibo_check_continuous_joint_value(joint_name="head_upperlegM1_joint",
-                                                                         value=position_upperlegM1)
-            similar_upperlegM2 = self.aibo_check_continuous_joint_value(joint_name="head_upperlegM2_joint",
-                                                                         value=position_upperlegM2)
-            similar_upperlegM3 = self.aibo_check_continuous_joint_value(joint_name="head_upperlegM3_joint",
-                                                                         value=position_upperlegM3)
-            similar_lowerlegM1 = self.aibo_check_continuous_joint_value(joint_name="upperlegM1_lowerlegM1_joint",
-                                                                         value=position_lowerlegM1)
-            similar_lowerlegM2 = self.aibo_check_continuous_joint_value(joint_name="upperlegM2_lowerlegM2_joint",
-                                                                         value=position_lowerlegM2)
-            similar_lowerlegM3 = self.aibo_check_continuous_joint_value(joint_name="upperlegM3_lowerlegM3_joint",
-                                                                         value=position_lowerlegM3)
-
-            rate.sleep()
-
-        """
 
     def aibo_init_pos_sequence(self):
         """
@@ -416,21 +451,29 @@ class AiboJointMover(object):
         self.aibo_movement(movement_dictionary=self.INIT_POS_1)
         print "INIT1 Waiting for 3 seconds.."
         time.sleep(3)
+        """
         self.aibo_movement(movement_dictionary=self.INIT_POS_2)
         print "INIT2 Waiting for 3 seconds.."
         time.sleep(3)
         self.aibo_movement(movement_dictionary=self.INIT_POS_3)
-        print "INIT2 Waiting for 3 seconds.."
+        print "INIT3 Waiting for 3 seconds.."
         time.sleep(3)
         self.aibo_movement(movement_dictionary=self.INIT_POS_4)
-        print "INIT2 Waiting for 3 seconds.."
+        print "INIT4 Waiting for 3 seconds.."
         time.sleep(3)
         self.aibo_movement(movement_dictionary=self.INIT_POS_5)
-        print "INIT2 Waiting for 3 seconds.."
+        print "INIT5 Waiting for 3 seconds.."
         time.sleep(3)
         self.aibo_movement(movement_dictionary=self.INIT_POS_6)
+        print "INIT6 Waiting for 3 seconds.."
+        time.sleep(3)
+        self.aibo_movement(movement_dictionary=self.INIT_POS_7)
         print "INIT2 Waiting for 3 seconds.."
         time.sleep(3)
+        """
+
+
+
 
 
     def movement_random_loop(self):
