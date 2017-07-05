@@ -8,78 +8,249 @@ from sensor_msgs.msg import JointState
 """
 Topics To Write on:
 type: std_msgs/Float64
-/aibo/head_upperlegM1_joint_position_controller/command
-/aibo/head_upperlegM2_joint_position_controller/command
-/aibo/head_upperlegM3_joint_position_controller/command
-/aibo/upperlegM1_lowerlegM1_joint_position_controller/command
-/aibo/upperlegM2_lowerlegM2_joint_position_controller/command
-/aibo/upperlegM3_lowerlegM3_joint_position_controller/command
+/aibo_tc/L_ear_joint_position_controller/command
+/aibo_tc/L_ear_tilt_position_controller/command
+/aibo_tc/R_ear_joint_position_controller/command
+/aibo_tc/R_ear_tilt_position_controller/command
+/aibo_tc/mouth_joint_position_controller/command
+/aibo_tc/tailPan_position_controller/command
+/aibo_tc/tailTilt_position_controller/command
+
+
+/aibo_tc/legLB1_position_controller/command
+/aibo_tc/legLB2_position_controller/command
+/aibo_tc/legLB3_position_controller/command
+/aibo_tc/legLF1_position_controller/command
+/aibo_tc/legLF2_position_controller/command
+/aibo_tc/legLF3_position_controller/command
+
+/aibo_tc/legRB1_position_controller/command
+/aibo_tc/legRB2_position_controller/command
+/aibo_tc/legRB3_position_controller/command
+/aibo_tc/legRF1_position_controller/command
+/aibo_tc/legRF2_position_controller/command
+/aibo_tc/legRF3_position_controller/command
+
+/aibo_tc/headPan_position_controller/command
+/aibo_tc/headTilt_position_controller/command
+/aibo_tc/neck_joint_position_controller/command
+
+
 """
 
 class AiboJointMover(object):
 
     def __init__(self):
-        rospy.init_node('jointmover_demo', anonymous=True)
+        rospy.init_node('aibo_jointmover_demo', anonymous=True)
         rospy.loginfo("aibo JointMover Initialising...")
 
-        self.pub_upperlegM1_joint_position = rospy.Publisher(
-            '/aibo/head_upperlegM1_joint_position_controller/command',
+        # LEFT SIDE
+        self.pub_legLB1_position = rospy.Publisher(
+            '/aibo_tc/legLB1_position_controller/command',
             Float64,
             queue_size=1)
-        self.pub_upperlegM2_joint_position = rospy.Publisher(
-            '/aibo/head_upperlegM2_joint_position_controller/command',
+        self.pub_legLB2_position = rospy.Publisher(
+            '/aibo_tc/legLB2_position_controller/command',
             Float64,
             queue_size=1)
-        self.pub_upperlegM3_joint_position = rospy.Publisher(
-            '/aibo/head_upperlegM3_joint_position_controller/command',
+        self.pub_legLB3_position = rospy.Publisher(
+            '/aibo_tc/legLB3_position_controller/command',
             Float64,
             queue_size=1)
-        self.pub_lowerlegM1_joint_position = rospy.Publisher(
-            '/aibo/upperlegM1_lowerlegM1_joint_position_controller/command',
+        self.pub_legLF1_position = rospy.Publisher(
+            '/aibo_tc/legLF1_position_controller/command',
             Float64,
             queue_size=1)
-        self.pub_lowerlegM2_joint_position = rospy.Publisher(
-            '/aibo/upperlegM2_lowerlegM2_joint_position_controller/command',
+        self.pub_legLF2_position = rospy.Publisher(
+            '/aibo_tc/legLF2_position_controller/command',
             Float64,
             queue_size=1)
-        self.pub_lowerlegM3_joint_position = rospy.Publisher(
-            '/aibo/upperlegM3_lowerlegM3_joint_position_controller/command',
+        self.pub_legLF3_position = rospy.Publisher(
+            '/aibo_tc/legLF3_position_controller/command',
             Float64,
             queue_size=1)
-        joint_states_topic_name = "/aibo/joint_states"
+
+        # RIGHT SIDE
+        self.pub_legRB1_position = rospy.Publisher(
+            '/aibo_tc/legRB1_position_controller/command',
+            Float64,
+            queue_size=1)
+        self.pub_legRB2_position = rospy.Publisher(
+            '/aibo_tc/legRB2_position_controller/command',
+            Float64,
+            queue_size=1)
+        self.pub_legRB3_position = rospy.Publisher(
+            '/aibo_tc/legRB3_position_controller/command',
+            Float64,
+            queue_size=1)
+        self.pub_legRF1_position = rospy.Publisher(
+            '/aibo_tc/legRF1_position_controller/command',
+            Float64,
+            queue_size=1)
+        self.pub_legRF2_position = rospy.Publisher(
+            '/aibo_tc/legRF2_position_controller/command',
+            Float64,
+            queue_size=1)
+        self.pub_legRF3_position = rospy.Publisher(
+            '/aibo_tc/legRF3_position_controller/command',
+            Float64,
+            queue_size=1)
+
+        # Head
+        self.pub_headPan_position = rospy.Publisher(
+            '/aibo_tc/headPan_position_controller/command',
+            Float64,
+            queue_size=1)
+        self.pub_headTilt_position = rospy.Publisher(
+            '/aibo_tc/headTilt_position_controller/command',
+            Float64,
+            queue_size=1)
+        self.pub_neck_joint_position = rospy.Publisher(
+            '/aibo_tc/neck_joint_position_controller/command',
+            Float64,
+            queue_size=1)
+
+
+        joint_states_topic_name = "/aibo_tc/joint_states"
         rospy.Subscriber(joint_states_topic_name, JointState, self.aibo_joints_callback)
         aibo_joints_data = None
-        while aibo_joints_data is None:
+        rate_try = rospy.Rate(1)
+        while aibo_joints_data is None and not rospy.is_shutdown():
             try:
-                aibo_joints_data = rospy.wait_for_message(joint_states_topic_name, JointState, timeout=5)
+                aibo_joints_data = rospy.wait_for_message(joint_states_topic_name, JointState, timeout=1)
             except:
                 rospy.logwarn("Time out " + str(joint_states_topic_name))
-                pass
+                rate_try.sleep()
+
+
 
         self.aibo_joint_dictionary = dict(zip(aibo_joints_data.name, aibo_joints_data.position))
+        self.aibo_desired_joint_dictionary = dict(zip(aibo_joints_data.name, len(aibo_joints_data.name)*[0]))
 
-    def move_aibo_all_joints(self, upperlegM1_angle, upperlegM2_angle, upperlegM3_angle, lowerlegM1_value, lowerlegM2_value ,lowerlegM3_value):
-        upperlegM1 = Float64()
-        upperlegM1.data = upperlegM1_angle
-        upperlegM2 = Float64()
-        upperlegM2.data = upperlegM2_angle
-        upperlegM3 = Float64()
-        upperlegM3.data = upperlegM3_angle
+        self.max_1 = 2.0
+        self.middle_1 = 1.5
+        self.max_2 = 1.5
+        self.middle_2 = 0.8
+        self.max_3 = 1.9
+        self.middle_3 = 1.5
+        self.fill_in_initpos1(joint_name_list=aibo_joints_data.name,
+                              positions_list=aibo_joints_data.position)
+        self.fill_in_initpos2(joint_name_list=aibo_joints_data.name,
+                              positions_list=aibo_joints_data.position)
+        self.fill_in_initpos3(joint_name_list=aibo_joints_data.name,
+                              positions_list=aibo_joints_data.position)
+        self.fill_in_initpos4(joint_name_list=aibo_joints_data.name,
+                              positions_list=aibo_joints_data.position)
+        self.fill_in_initpos5(joint_name_list=aibo_joints_data.name,
+                              positions_list=aibo_joints_data.position)
+        self.fill_in_initpos6(joint_name_list=aibo_joints_data.name,
+                              positions_list=aibo_joints_data.position)
 
-        lowerlegM1 = Float64()
-        lowerlegM1.data = lowerlegM1_value
-        lowerlegM2 = Float64()
-        lowerlegM2.data = lowerlegM2_value
-        lowerlegM3 = Float64()
-        lowerlegM3.data = lowerlegM3_value
 
-        self.pub_upperlegM1_joint_position.publish(upperlegM1)
-        self.pub_upperlegM2_joint_position.publish(upperlegM2)
-        self.pub_upperlegM3_joint_position.publish(upperlegM3)
+    def fill_in_initpos1(self, joint_name_list, positions_list):
+        """
+        {'mouth_joint': 0,
+        'tailPan': 0,
+        'L_ear_joint': 0,
+        'R_ear_tilt': 0,
+        'tailTilt': 0,
+        'headPan': 0,
+        'headTilt': 0,
+        'R_ear_joint': 0,
+        L_ear_tilt': 0,
+        'neck_joint': 0,
+        'legRF2': 0,
+        'legRF3': 0,
+        'legRF1': 0,
+        'legLF1': 0,
+        'legLF2': 0,
+        'legLF3': 0,
+        'legLB1': 0,
+        'legLB2': 0,
+        'legLB3': 0,
+        'legRB2': 0,
+        'legRB3': 0,
+        'legRB1': 0}
+        :param joint_name_list:
+        :param positions_list:
+        :return:
+        """
+        self.INIT_POS_1 = dict(zip(joint_name_list, positions_list))
 
-        self.pub_lowerlegM1_joint_position.publish(lowerlegM1)
-        self.pub_lowerlegM2_joint_position.publish(lowerlegM2)
-        self.pub_lowerlegM3_joint_position.publish(lowerlegM3)
+
+        init1_dict = {"legRF1": -self.max_1, "legRF2": 0, "legRF3": 0,
+                      "legLF1": -self.max_1, "legLF2": 0, "legLF3": 0,
+                      "legRB1": self.max_1, "legRB2": 0, "legRB3": 0,
+                      "legLB1": self.max_1, "legLB2": 0, "legLB3": 0,
+                      "headPan": 0, "headTilt": 0, "neck_joint": 0,
+                      }
+        for key, value in init1_dict.iteritems():
+            self.INIT_POS_1[key] = value
+
+    def fill_in_initpos2(self, joint_name_list, positions_list):
+
+        self.INIT_POS_2 = dict(zip(joint_name_list, positions_list))
+
+        init1_dict = {"legRF1": -self.max_1, "legRF2": self.middle_2, "legRF3": 0,
+                      "legLF1": -self.max_1, "legLF2": self.middle_2, "legLF3": 0,
+                      "legRB1": self.max_1, "legRB2": self.middle_2, "legRB3": 0,
+                      "legLB1": self.max_1, "legLB2": self.middle_2, "legLB3": 0,
+                      "headPan": 0, "headTilt": 0, "neck_joint": 0
+                      }
+        for key, value in init1_dict.iteritems():
+            self.INIT_POS_2[key] = value
+
+    def fill_in_initpos3(self, joint_name_list, positions_list):
+
+        self.INIT_POS_3 = dict(zip(joint_name_list, positions_list))
+
+        init1_dict = {"legRF1": -self.max_1, "legRF2": self.max_2, "legRF3": 0,
+                      "legLF1": -self.max_1, "legLF2": self.max_2, "legLF3": 0,
+                      "legRB1": self.max_1, "legRB2": self.max_2, "legRB3": 0,
+                      "legLB1": self.max_1, "legLB2": self.max_2, "legLB3": 0,
+                      "headPan": 0, "headTilt": 0, "neck_joint": 0
+                      }
+        for key, value in init1_dict.iteritems():
+            self.INIT_POS_3[key] = value
+
+    def fill_in_initpos4(self, joint_name_list, positions_list):
+
+        self.INIT_POS_4 = dict(zip(joint_name_list, positions_list))
+
+        init1_dict = {"legRF1": 0, "legRF2": self.max_2, "legRF3": 0,
+                      "legLF1": 0, "legLF2": self.max_2, "legLF3": 0,
+                      "legRB1": 0, "legRB2": self.max_2, "legRB3": 0,
+                      "legLB1": 0, "legLB2": self.max_2, "legLB3": 0,
+                      "headPan": 0, "headTilt": 0, "neck_joint": 0
+                      }
+        for key, value in init1_dict.iteritems():
+            self.INIT_POS_4[key] = value
+
+    def fill_in_initpos5(self, joint_name_list, positions_list):
+
+        self.INIT_POS_5 = dict(zip(joint_name_list, positions_list))
+
+        init1_dict = {"legRF1": 0, "legRF2": 0, "legRF3": 0,
+                      "legLF1": 0, "legLF2": 0, "legLF3": 0,
+                      "legRB1": -self.max_1, "legRB2": 0, "legRB3": self.max_3,
+                      "legLB1": -self.max_1, "legLB2": 0, "legLB3": self.max_3,
+                      "headPan": 0, "headTilt": 0, "neck_joint": 0
+                      }
+        for key, value in init1_dict.iteritems():
+            self.INIT_POS_5[key] = value
+
+    def fill_in_initpos6(self, joint_name_list, positions_list):
+
+        self.INIT_POS_6 = dict(zip(joint_name_list, positions_list))
+
+        init1_dict = {"legRF1": 0, "legRF2": 0, "legRF3": 0,
+                      "legLF1": 0, "legLF2": 0, "legLF3": 0,
+                      "legRB1": -self.middle_1, "legRB2": 0, "legRB3": self.middle_3,
+                      "legLB1": -self.middle_1, "legLB2": 0, "legLB3": self.middle_3,
+                      "headPan": 0, "headTilt": 0, "neck_joint": 0
+                      }
+        for key, value in init1_dict.iteritems():
+            self.INIT_POS_6[key] = value
 
 
     def aibo_joints_callback(self, msg):
@@ -145,35 +316,72 @@ class AiboJointMover(object):
 
         return similar
 
-    def aibo_movement_look(self, upperlegM1_angle, upperlegM2_angle, upperlegM3_angle, lowerlegM1_value, lowerlegM2_value ,lowerlegM3_value):
+    def move_aibo_leg_joints(self, position_dict):
         """
-        Move:
-        'head_upperlegM1_joint',
-        'head_upperlegM2_joint',
-        'head_upperlegM3_joint',
-        'upperlegM1_lowerlegM1_joint',
-        'upperlegM2_lowerlegM2_joint',
-        'upperlegM3_lowerlegM3_joint'
+        evaluates for the moment only the legs
+        init1_dict = {"legRF1": max_1, "legRF2": 0, "legRF3": 0,
+                      "legLF1": max_1, "legLF2": 0, "legLF3": 0,
+                      "legRB1": max_1, "legRB2": 0, "legRB3": 0,
+                      "legLB1": max_1, "legLB2": 0, "legLB3": 0,
+                      }
+        :param position_dict:
         :return:
         """
+        legLB1 = Float64()
+        legLB1.data = position_dict["legLB1"]
+        legLB2 = Float64()
+        legLB2.data = position_dict["legLB2"]
+        legLB3 = Float64()
+        legLB3.data = position_dict["legLB3"]
+
+        legLF1 = Float64()
+        legLF1.data = position_dict["legLF1"]
+        legLF2 = Float64()
+        legLF2.data = position_dict["legLF2"]
+        legLF3 = Float64()
+        legLF3.data = position_dict["legLF3"]
+
+        legRB1 = Float64()
+        legRB1.data = position_dict["legRB1"]
+        legRB2 = Float64()
+        legRB2.data = position_dict["legRB2"]
+        legRB3 = Float64()
+        legRB3.data = position_dict["legRB3"]
+
+        legRF1 = Float64()
+        legRF1.data = position_dict["legRF1"]
+        legRF2 = Float64()
+        legRF2.data = position_dict["legRF2"]
+        legRF3 = Float64()
+        legRF3.data = position_dict["legRF3"]
+
+        self.pub_legLB1_position.publish(legLB1)
+        self.pub_legLB2_position.publish(legLB2)
+        self.pub_legLB3_position.publish(legLB3)
+        self.pub_legLF1_position.publish(legLF1)
+        self.pub_legLF2_position.publish(legLF2)
+        self.pub_legLF3_position.publish(legLF3)
+
+        # RIGHT SIDE
+        self.pub_legRB1_position.publish(legRB1)
+        self.pub_legRB2_position.publish(legRB2)
+        self.pub_legRB3_position.publish(legRB3)
+        self.pub_legRF1_position.publish(legRF1)
+        self.pub_legRF2_position.publish(legRF2)
+        self.pub_legRF3_position.publish(legRF3)
+
+    def aibo_movement(self, movement_dictionary):
+        """
+        Move:
+        :return:
+        """
+
+        self.move_aibo_leg_joints(movement_dictionary)
+
+        """
         check_rate = 5.0
-        position_upperlegM1 = upperlegM1_angle
-        position_upperlegM2 = upperlegM2_angle
-        position_upperlegM3 = upperlegM3_angle
-
-        position_lowerlegM1 = lowerlegM1_value
-        position_lowerlegM2 = lowerlegM2_value
-        position_lowerlegM3 = lowerlegM3_value
-
-        similar_upperlegM1 = False
-        similar_upperlegM2 = False
-        similar_upperlegM3 = False
-
-        similar_lowerlegM1 = False
-        similar_lowerlegM2 = False
-        similar_lowerlegM3 = False
-
         rate = rospy.Rate(check_rate)
+
         while not (similar_upperlegM1 and similar_upperlegM2 and similar_upperlegM3 and similar_lowerlegM1 and similar_lowerlegM2 and similar_lowerlegM3):
             self.move_aibo_all_joints(position_upperlegM1,
                                        position_upperlegM2,
@@ -196,83 +404,34 @@ class AiboJointMover(object):
 
             rate.sleep()
 
+        """
+
     def aibo_init_pos_sequence(self):
         """
         UPPER limits lower="-1.55" upper="0.0"
         LOWER limits lower="-2.9" upper="1.5708"
         :return:
         """
-        upperlegM1_angle = -1.55
-        upperlegM2_angle = -1.55
-        upperlegM3_angle = -1.55
-        lowerlegM1_angle = 0.0
-        lowerlegM2_angle = 0.0
-        lowerlegM3_angle = 0.0
-        self.aibo_movement_look(upperlegM1_angle,
-                                 upperlegM2_angle,
-                                 upperlegM3_angle,
-                                 lowerlegM1_angle,
-                                 lowerlegM2_angle,
-                                 lowerlegM3_angle)
 
-        lowerlegM1_angle = -1.55
-        lowerlegM2_angle = -1.55
-        lowerlegM3_angle = -1.55
-        self.aibo_movement_look(upperlegM1_angle,
-                                 upperlegM2_angle,
-                                 upperlegM3_angle,
-                                 lowerlegM1_angle,
-                                 lowerlegM2_angle,
-                                 lowerlegM3_angle)
+        self.aibo_movement(movement_dictionary=self.INIT_POS_1)
+        print "INIT1 Waiting for 3 seconds.."
+        time.sleep(3)
+        self.aibo_movement(movement_dictionary=self.INIT_POS_2)
+        print "INIT2 Waiting for 3 seconds.."
+        time.sleep(3)
+        self.aibo_movement(movement_dictionary=self.INIT_POS_3)
+        print "INIT2 Waiting for 3 seconds.."
+        time.sleep(3)
+        self.aibo_movement(movement_dictionary=self.INIT_POS_4)
+        print "INIT2 Waiting for 3 seconds.."
+        time.sleep(3)
+        self.aibo_movement(movement_dictionary=self.INIT_POS_5)
+        print "INIT2 Waiting for 3 seconds.."
+        time.sleep(3)
+        self.aibo_movement(movement_dictionary=self.INIT_POS_6)
+        print "INIT2 Waiting for 3 seconds.."
+        time.sleep(3)
 
-    def aibo_hop(self, num_hops=15):
-        """
-        UPPER limits lower="-1.55" upper="0.0"
-        LOWER limits lower="-2.9" upper="1.5708"
-        :return:
-        """
-
-        upper_delta = 1
-        basic_angle = -1.55
-        angle_change = random.uniform(0.2, 0.7)
-        upperlegM_angle = basic_angle
-        lowerlegM_angle = basic_angle - upper_delta * angle_change * 2.0
-
-        #self.aibo_init_pos_sequence()
-        for repetitions in range(num_hops):
-            self.aibo_movement_look(upperlegM_angle,
-                                     upperlegM_angle,
-                                     upperlegM_angle,
-                                     lowerlegM_angle,
-                                     lowerlegM_angle,
-                                     lowerlegM_angle)
-
-            upper_delta *= -1
-            if upper_delta < 0:
-                upperlegM_angle = basic_angle + angle_change
-            else:
-                upperlegM_angle = basic_angle
-            lowerlegM_angle = basic_angle - upper_delta * angle_change * 2.0
-
-
-    def aibo_moverandomly(self):
-        """
-        UPPER limits lower="-1.55" upper="0.0"
-        LOWER limits lower="-2.9" upper="1.5708"
-        :return:
-        """
-        upperlegM1_angle = random.uniform(-1.55, 0.0)
-        upperlegM2_angle = random.uniform(-1.55, 0.0)
-        upperlegM3_angle = random.uniform(-1.55, 0.0)
-        lowerlegM1_angle = random.uniform(-2.9, pi/2)
-        lowerlegM2_angle = random.uniform(-2.9, pi/2)
-        lowerlegM3_angle = random.uniform(-2.9, pi/2)
-        self.aibo_movement_look(upperlegM1_angle,
-                                 upperlegM2_angle,
-                                 upperlegM3_angle,
-                                 lowerlegM1_angle,
-                                 lowerlegM2_angle,
-                                 lowerlegM3_angle)
 
     def movement_random_loop(self):
         """
@@ -280,10 +439,11 @@ class AiboJointMover(object):
         :return:
         """
         rospy.loginfo("Start Moving aibo...")
+        r = rospy.Rate(1)
         while not rospy.is_shutdown():
+            r.sleep()
+            print "Waiting..."
             self.aibo_init_pos_sequence()
-            #self.aibo_moverandomly()
-            self.aibo_hop()
 
 if __name__ == "__main__":
     aibo_jointmover_object = AiboJointMover()
