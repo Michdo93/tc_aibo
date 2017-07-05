@@ -1082,7 +1082,7 @@
   <joint type="revolute" name="R_ear_tilt">
     
     <origin xyz="-0.024 -0.063 0.0155" rpy="0 0 0"/>
-    <limit effort="1000.0" lower="-0.52359" upper="0.5236" velocity="1000.0"/>
+    <limit effort="0.001" lower="-0.52359" upper="0.5236" velocity="0.05"/>
     <axis xyz="0 1 0"/>
     <parent link="head"/>
     <child link="R_ear_prev"/>
@@ -1133,7 +1133,7 @@
   <joint type="revolute" name="R_ear_joint">
     
     <origin xyz="0 0 0" rpy="0 -0.44506 0"/>
-    <limit effort="1000.0" lower="0" upper="0.35" velocity="1000.0"/>
+    <limit effort="0.001" lower="0" upper="0.35" velocity="0.05"/>
     <axis xyz="-1 0 0"/>
     <parent link="R_ear_prev"/>
     <child link="R_ear"/>
@@ -1184,7 +1184,7 @@
   <joint type="revolute" name="L_ear_tilt">
     
     <origin xyz="-0.024 0.063 0.0155" rpy="0 0 0"/>
-    <limit effort="1000.0" lower="-0.52359" upper="0.5236" velocity="1000.0"/>
+    <limit effort="0.001" lower="-0.52359" upper="0.5236" velocity="0.05"/>
     <axis xyz="0 -1 0"/>
     <parent link="head"/>
     <child link="L_ear_prev"/>
@@ -1235,7 +1235,7 @@
   <joint type="revolute" name="L_ear_joint">
     
     <origin xyz="0 0 0" rpy="0 -0.44506 0"/>
-    <limit effort="1000.0" lower="0" upper="0.35" velocity="1000.0"/>
+    <limit effort="0.001" lower="0" upper="0.35" velocity="0.05"/>
     <axis xyz="1 0 0"/>
     <parent link="L_ear_prev"/>
     <child link="L_ear"/>

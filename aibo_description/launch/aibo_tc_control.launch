@@ -23,6 +23,10 @@
                                         legLB3_position_controller
                                         tailPan_position_controller
                                         tailTilt_position_controller
+                                        R_ear_tilt_position_controller
+                                        R_ear_joint_position_controller
+                                        L_ear_tilt_position_controller
+                                        L_ear_joint_position_controller
                                         joint_state_controller
                                         --shutdown-timeout 1"/>
 
