@@ -1286,7 +1286,7 @@
   <joint type="revolute" name="mouth_joint">
         
     <origin xyz="0.052 0 0.003" rpy="0 -0.44506 0"/>
-    <limit effort="1" lower="0" upper="1.0472" velocity="1"/>
+    <limit effort="0.00001" lower="0" upper="1.0472" velocity="0.05"/>
     <axis xyz="0 1 0"/>
     <parent link="head"/>
     <child link="mouth"/>
