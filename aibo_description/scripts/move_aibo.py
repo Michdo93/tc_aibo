@@ -131,11 +131,15 @@ class AiboJointMover(object):
         self.middle_1 = 1.5
         self.small_1 = 0.7
         self.smallb_1 = 0.4
+        self.smallc_1 = 0.3
         self.max_2 = 1.5
         self.middle_2 = 0.8
+        self.smallb_2 = 0.3
         self.max_3 = 1.9
         self.middle_3 = 1.5
         self.small_3 = 0.7
+        self.smallb_3 = 0.1
+
         self.fill_in_initpos1(joint_name_list=aibo_joints_data.name,
                               positions_list=aibo_joints_data.position)
         self.fill_in_initpos2(joint_name_list=aibo_joints_data.name,
@@ -154,7 +158,16 @@ class AiboJointMover(object):
                               positions_list=aibo_joints_data.position)
         self.fill_in_centerpos(joint_name_list=aibo_joints_data.name,
                               positions_list=aibo_joints_data.position)
-
+        self.fill_in_walkinit_pos(joint_name_list=aibo_joints_data.name,
+                              positions_list=aibo_joints_data.position)
+        self.fill_in_walk_pos1(joint_name_list=aibo_joints_data.name,
+                                  positions_list=aibo_joints_data.position)
+        self.fill_in_walk_pos2(joint_name_list=aibo_joints_data.name,
+                                  positions_list=aibo_joints_data.position)
+        self.fill_in_walk_pos3(joint_name_list=aibo_joints_data.name,
+                               positions_list=aibo_joints_data.position)
+        self.fill_in_walk_pos4(joint_name_list=aibo_joints_data.name,
+                               positions_list=aibo_joints_data.position)
 
     def fill_in_initpos1(self, joint_name_list, positions_list):
         """
@@ -300,6 +313,101 @@ class AiboJointMover(object):
                       }
         for key, value in init1_dict.iteritems():
             self.CENTER_POS[key] = value
+
+    def fill_in_walkinit_pos(self, joint_name_list, positions_list):
+
+        self.WALK_INIT_POS_1 = dict(zip(joint_name_list, positions_list))
+
+        init1_dict = {"legRF1": -self.smallc_1, "legRF2": 0, "legRF3": self.small_3,
+                      "legLF1": -self.smallc_1, "legLF2": 0, "legLF3": self.small_3,
+                      "legRB1": -self.smallc_1, "legRB2": 0, "legRB3": self.smallb_3,
+                      "legLB1": -self.smallc_1, "legLB2": 0, "legLB3": self.smallb_3,
+                      "headPan": 0, "headTilt": 0, "neck_joint": 0
+                      }
+        for key, value in init1_dict.iteritems():
+            self.WALK_INIT_POS_1[key] = value
+
+    def fill_in_walk_pos1(self, joint_name_list, positions_list):
+
+        self.WALK_POS_1 = dict(zip(joint_name_list, positions_list))
+
+        init1_dict = {"legRF1": -self.smallc_1, "legRF2": 0, "legRF3": -self.smallb_3,
+                      "legLF1": -self.smallb_1, "legLF2": -self.smallb_2, "legLF3": -self.small_3,
+                      "legRB1": -self.smallc_1, "legRB2": 0, "legRB3": self.smallb_3,
+                      "legLB1": -self.smallc_1, "legLB2": 0, "legLB3": self.smallb_3,
+                      "headPan": 0, "headTilt": 0, "neck_joint": 0
+                      }
+        for key, value in init1_dict.iteritems():
+            self.WALK_POS_1[key] = value
+
+    def fill_in_walk_pos2(self, joint_name_list, positions_list):
+
+        self.WALK_POS_2 = dict(zip(joint_name_list, positions_list))
+
+        init1_dict = {"legRF1": self.smallc_1, "legRF2": 0, "legRF3": -self.smallb_3,
+                      "legLF1": -self.smallb_1, "legLF2": 0, "legLF3": self.smallb_3,
+                      "legRB1": self.smallc_1, "legRB2": 0, "legRB3": self.smallb_3,
+                      "legLB1": self.smallc_1, "legLB2": 0, "legLB3": self.smallb_3,
+                      "headPan": 0, "headTilt": 0, "neck_joint": 0
+                      }
+        for key, value in init1_dict.iteritems():
+            self.WALK_POS_2[key] = value
+
+    def fill_in_walk_pos3(self, joint_name_list, positions_list):
+
+        self.WALK_POS_3 = dict(zip(joint_name_list, positions_list))
+
+        init1_dict = {"legRF1": self.smallb_1, "legRF2": 0, "legRF3": -self.smallb_3,
+                      "legLF1": self.smallb_1, "legLF2": 0, "legLF3": self.smallb_3,
+                      "legRB1": -self.small_1, "legRB2": 0, "legRB3": self.max_3,
+                      "legLB1": self.smallb_1, "legLB2": 0, "legLB3": self.smallb_3,
+                      "headPan": 0, "headTilt": 0, "neck_joint": 0
+                      }
+        for key, value in init1_dict.iteritems():
+            self.WALK_POS_3[key] = value
+
+    def fill_in_walk_pos4(self, joint_name_list, positions_list):
+
+            self.WALK_POS_4 = dict(zip(joint_name_list, positions_list))
+
+            init1_dict = {"legRF1": self.small_1, "legRF2": 0, "legRF3": -self.smallb_3,
+                          "legLF1": self.small_1, "legLF2": 0, "legLF3": self.smallb_3,
+                          "legRB1": -self.smallc_1, "legRB2": 0, "legRB3": self.middle_3,
+                          "legLB1": self.smallb_1, "legLB2": 0, "legLB3": self.smallb_3,
+                          "headPan": 0, "headTilt": 0, "neck_joint": 0
+                          }
+            for key, value in init1_dict.iteritems():
+                self.WALK_POS_4[key] = value
+
+
+    ##########################################
+
+
+    def fill_in_turnleft_pos1(self, joint_name_list, positions_list):
+
+        self.WALK_POS_1 = dict(zip(joint_name_list, positions_list))
+
+        init1_dict = {"legRF1": -self.smallc_1, "legRF2": self.smallb_2, "legRF3": -self.smallb_3,
+                      "legLF1": -self.smallb_1, "legLF2": self.smallb_2, "legLF3": -self.small_3,
+                      "legRB1": -self.smallc_1, "legRB2": self.smallb_2, "legRB3": self.smallb_3,
+                      "legLB1": -self.smallc_1, "legLB2": self.smallb_2, "legLB3": self.smallb_3,
+                      "headPan": 0, "headTilt": 0, "neck_joint": 0
+                      }
+        for key, value in init1_dict.iteritems():
+            self.WALK_POS_1[key] = value
+
+    def fill_in_turnleft_pos2(self, joint_name_list, positions_list):
+
+        self.WALK_POS_2 = dict(zip(joint_name_list, positions_list))
+
+        init1_dict = {"legRF1": self.smallc_1, "legRF2": 0, "legRF3": -self.smallb_3,
+                      "legLF1": -self.smallb_1, "legLF2": 0, "legLF3": -self.small_3,
+                      "legRB1": self.smallc_1, "legRB2": 0, "legRB3": self.smallb_3,
+                      "legLB1": self.smallc_1, "legLB2": 0, "legLB3": self.smallb_3,
+                      "headPan": self.smallc_1, "headTilt": 0, "neck_joint": 0
+                      }
+        for key, value in init1_dict.iteritems():
+            self.WALK_POS_2[key] = value
 
     def aibo_joints_callback(self, msg):
         """
@@ -527,6 +635,38 @@ class AiboJointMover(object):
         time.sleep(3)
 
 
+    def aibo_walk_sequence(self):
+        """
+        UPPER limits lower="-1.55" upper="0.0"
+        LOWER limits lower="-2.9" upper="1.5708"
+        :return:
+        """
+        self.move_aibo_leg_joints(self.CENTER_POS)
+        print "CENTER_POS Waiting for 3 seconds.."
+        time.sleep(3)
+
+
+        #self.move_aibo_leg_joints(self.WALK_INIT_POS_1)
+        #print "INIT1 Waiting for 3 seconds.."
+        #time.sleep(3)
+
+        self.move_aibo_leg_joints(self.WALK_POS_1)
+        print "INIT1 Waiting for 3 seconds.."
+        time.sleep(3)
+
+        self.move_aibo_leg_joints(self.WALK_POS_2)
+        print "INIT1 Waiting for 3 seconds.."
+        time.sleep(3)
+
+        self.move_aibo_leg_joints(self.WALK_POS_3)
+        print "INIT1 Waiting for 3 seconds.."
+        time.sleep(3)
+
+        self.move_aibo_leg_joints(self.WALK_POS_4)
+        print "INIT1 Waiting for 3 seconds.."
+        time.sleep(3)
+
+
 
 
 
@@ -541,7 +681,7 @@ class AiboJointMover(object):
         while not rospy.is_shutdown():
             r.sleep()
             print "Waiting..."
-            self.aibo_init_pos_sequence()
+            self.aibo_walk_sequence()
 
 if __name__ == "__main__":
     aibo_jointmover_object = AiboJointMover()

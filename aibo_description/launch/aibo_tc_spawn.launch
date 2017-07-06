@@ -1,10 +1,10 @@
 <launch>
 
   <!-- Robot pose -->
-  <arg name="x" default="3"/>
+  <arg name="x" default="0"/>
   <arg name="y" default="0"/>
   <arg name="z" default="0.11"/>
-  <arg name="roll" default="1.57"/>
+  <arg name="roll" default="0"/>
   <arg name="pitch" default="0"/>
   <arg name="yaw" default="0"/>
 
