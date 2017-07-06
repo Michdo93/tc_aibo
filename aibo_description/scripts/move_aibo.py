@@ -426,7 +426,7 @@ class AiboJointMover(object):
 
         return self.aibo_desired_joint_dictionary, finished
 
-    def aibo_movement(self, movement_dictionary, angle_step=0.1, step_frequency=10.0):
+    def aibo_movement_step(self, movement_dictionary, angle_step=0.1, step_frequency=10.0):
         """
         Move:
         :return:
@@ -441,26 +441,30 @@ class AiboJointMover(object):
             rate_interval.sleep()
 
 
+
     def aibo_init_pos_sequence(self):
         """
         UPPER limits lower="-1.55" upper="0.0"
         LOWER limits lower="-2.9" upper="1.5708"
         :return:
         """
-
-        self.aibo_movement(movement_dictionary=self.INIT_POS_1)
+        """
+        self.move_aibo_leg_joints(self.INIT_POS_1)
         print "INIT1 Waiting for 3 seconds.."
         time.sleep(3)
-        """
-        self.aibo_movement(movement_dictionary=self.INIT_POS_2)
+
+        self.move_aibo_leg_joints(self.INIT_POS_2)
         print "INIT2 Waiting for 3 seconds.."
         time.sleep(3)
-        self.aibo_movement(movement_dictionary=self.INIT_POS_3)
+        """
+        self.move_aibo_leg_joints(self.INIT_POS_3)
         print "INIT3 Waiting for 3 seconds.."
         time.sleep(3)
-        self.aibo_movement(movement_dictionary=self.INIT_POS_4)
+
+        self.move_aibo_leg_joints(self.INIT_POS_4)
         print "INIT4 Waiting for 3 seconds.."
         time.sleep(3)
+        """
         self.aibo_movement(movement_dictionary=self.INIT_POS_5)
         print "INIT5 Waiting for 3 seconds.."
         time.sleep(3)
