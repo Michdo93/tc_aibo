@@ -76,7 +76,7 @@
     <axis xyz="0 1 0"/>
     <parent link="body"/>
     <child link="RF_shoulder"/>
-    <dynamics damping="0.5" friction="10"/>
+    <dynamics damping="0.3" friction="0.1"/>
     <!--
     <safety_controller k_velocity="10" k_position="15" soft_lower_limit="-2.09" soft_upper_limit="2.3562" />
     <dynamics damping="200" friction="200"/>
@@ -276,6 +276,7 @@
     <axis xyz="0 1 0"/>
     <parent link="body"/>
     <child link="LF_shoulder"/>
+    <dynamics damping="0.3" friction="0.1"/>
     <!--
     <safety_controller k_velocity="10" k_position="15" soft_lower_limit="-2.09" soft_upper_limit="2.3562" />
     <dynamics damping="200" friction="200"/>
@@ -475,6 +476,7 @@
     <axis xyz="0 1 0"/>
     <parent link="body"/>
     <child link="RB_shoulder"/>
+    <dynamics damping="0.3" friction="0.1"/>
     <!--
     <safety_controller k_velocity="10" k_position="15" soft_lower_limit="-2.35" soft_upper_limit="2.09" />
     <dynamics damping="200" friction="200"/>
@@ -673,6 +675,7 @@
     <axis xyz="0 1 0"/>
     <parent link="body"/>
     <child link="LB_shoulder"/>
+    <dynamics damping="0.3" friction="0.1"/>
     <!--
     <safety_controller k_velocity="10" k_position="15" soft_lower_limit="-2.35" soft_upper_limit="2.09" />
     <dynamics damping="200" friction="200"/>

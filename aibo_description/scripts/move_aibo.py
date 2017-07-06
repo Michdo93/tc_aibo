@@ -448,7 +448,7 @@ class AiboJointMover(object):
         LOWER limits lower="-2.9" upper="1.5708"
         :return:
         """
-        """
+
         self.move_aibo_leg_joints(self.INIT_POS_1)
         print "INIT1 Waiting for 3 seconds.."
         time.sleep(3)
@@ -456,7 +456,7 @@ class AiboJointMover(object):
         self.move_aibo_leg_joints(self.INIT_POS_2)
         print "INIT2 Waiting for 3 seconds.."
         time.sleep(3)
-        """
+
         self.move_aibo_leg_joints(self.INIT_POS_3)
         print "INIT3 Waiting for 3 seconds.."
         time.sleep(3)
@@ -464,17 +464,17 @@ class AiboJointMover(object):
         self.move_aibo_leg_joints(self.INIT_POS_4)
         print "INIT4 Waiting for 3 seconds.."
         time.sleep(3)
-        """
-        self.aibo_movement(movement_dictionary=self.INIT_POS_5)
+
+        self.move_aibo_leg_joints(self.INIT_POS_5)
         print "INIT5 Waiting for 3 seconds.."
         time.sleep(3)
-        self.aibo_movement(movement_dictionary=self.INIT_POS_6)
+        self.move_aibo_leg_joints(self.INIT_POS_6)
         print "INIT6 Waiting for 3 seconds.."
         time.sleep(3)
-        self.aibo_movement(movement_dictionary=self.INIT_POS_7)
+        self.move_aibo_leg_joints(self.INIT_POS_7)
         print "INIT2 Waiting for 3 seconds.."
         time.sleep(3)
-        """
+
 
 
 
