@@ -18,21 +18,25 @@
   <link name="body">
     <inertial>
       <origin xyz="0.175 0.08298 0.09" rpy="0 0 0"/>
+    <!--
       <mass value="0.613"/>
       <inertia	ixx="0.002475011189860075" ixy="0.0" ixz="0.0" iyy="0.007506640782378954" iyz="0.0" izz="0.007113701431115992" />
+      -->
+      <mass value="1.5"/>
+      <inertia	ixx="0.0025" ixy="0.0" ixz="0.0" iyy="0.0090625" iyz="0.0" izz="0.0090625" />
     </inertial>
       
     <collision name="geom">
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/meshes/body_simple.stl"/>
+          <mesh filename="package://aibo_description/meshes/body_simple.stl"/>
       </geometry>
     </collision>
     
     <visual name="visual">
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/meshes/body.STL"/>
+          <mesh filename="package://aibo_description/meshes/body.STL"/>
       </geometry>
       <material name="white">
 	<color rgba="1 1 1 1"/>
@@ -1020,11 +1024,11 @@
   
   <joint type="revolute" name="headTilt">
     
-    <origin xyz="0.0546 0 0.123" rpy="0 0 0"/>
-    <limit effort="1000.0" lower="-0.349" upper="0.8727" velocity="3.0107"/>
+    <origin xyz="0 0 0" rpy="0 0.44506 0"/>
+    <limit effort="1000.0" lower="-0.8727" upper="0.8727" velocity="3.0107"/>
     <axis xyz="0 1 0"/>
-    <parent link="neck"/>
-    <child link="bulb"/>
+    <parent link="bulb"/>
+    <child link="head"/>
     <!--
     <safety_controller k_velocity="10" k_position="15" soft_lower_limit="-0.345" soft_upper_limit="0.87"/>
     <dynamics damping="200" friction="200"/>
@@ -1071,11 +1075,12 @@
   
   <joint type="revolute" name="headPan">
     
-    <origin xyz="0 0 0" rpy="0 0.44506 0"/>
+
+    <origin xyz="0.0546 0 0.123" rpy="0 0 0"/>
     <limit effort="1000.0" lower="-1.6232" upper="1.6232" velocity="3.0107"/>
     <axis xyz="0 0 1"/>
-    <parent link="bulb"/>
-    <child link="head"/>
+    <parent link="neck"/>
+    <child link="bulb"/>
     <!--
     <safety_controller k_velocity="10" k_position="15" soft_lower_limit="-1.623" soft_upper_limit="1.623"/>
     <dynamics damping="200" friction="200"/>

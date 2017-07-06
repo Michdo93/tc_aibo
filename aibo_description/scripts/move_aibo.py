@@ -129,10 +129,13 @@ class AiboJointMover(object):
 
         self.max_1 = 2.0
         self.middle_1 = 1.5
+        self.small_1 = 0.7
+        self.smallb_1 = 0.4
         self.max_2 = 1.5
         self.middle_2 = 0.8
         self.max_3 = 1.9
         self.middle_3 = 1.5
+        self.small_3 = 0.7
         self.fill_in_initpos1(joint_name_list=aibo_joints_data.name,
                               positions_list=aibo_joints_data.position)
         self.fill_in_initpos2(joint_name_list=aibo_joints_data.name,
@@ -146,6 +149,10 @@ class AiboJointMover(object):
         self.fill_in_initpos6(joint_name_list=aibo_joints_data.name,
                               positions_list=aibo_joints_data.position)
         self.fill_in_initpos7(joint_name_list=aibo_joints_data.name,
+                              positions_list=aibo_joints_data.position)
+        self.fill_in_initpos8(joint_name_list=aibo_joints_data.name,
+                              positions_list=aibo_joints_data.position)
+        self.fill_in_centerpos(joint_name_list=aibo_joints_data.name,
                               positions_list=aibo_joints_data.position)
 
 
@@ -184,7 +191,7 @@ class AiboJointMover(object):
                       "legLF1": -self.max_1, "legLF2": 0, "legLF3": 0,
                       "legRB1": self.max_1, "legRB2": 0, "legRB3": 0,
                       "legLB1": self.max_1, "legLB2": 0, "legLB3": 0,
-                      "headPan": 0, "headTilt": 0, "neck_joint": 0,
+                      "headPan": -1.62, "headTilt": -0.87, "neck_joint": 0,
                       }
         for key, value in init1_dict.iteritems():
             self.INIT_POS_1[key] = value
@@ -232,8 +239,8 @@ class AiboJointMover(object):
 
         self.INIT_POS_5 = dict(zip(joint_name_list, positions_list))
 
-        init1_dict = {"legRF1": 0, "legRF2": 0, "legRF3": 0,
-                      "legLF1": 0, "legLF2": 0, "legLF3": 0,
+        init1_dict = {"legRF1": -self.middle_1, "legRF2": 0, "legRF3": 0,
+                      "legLF1": -self.middle_1, "legLF2": 0, "legLF3": 0,
                       "legRB1": -self.max_1, "legRB2": 0, "legRB3": self.max_3,
                       "legLB1": -self.max_1, "legLB2": 0, "legLB3": self.max_3,
                       "headPan": 0, "headTilt": 0, "neck_joint": 0
@@ -245,8 +252,8 @@ class AiboJointMover(object):
 
         self.INIT_POS_6 = dict(zip(joint_name_list, positions_list))
 
-        init1_dict = {"legRF1": 0, "legRF2": 0, "legRF3": 0,
-                      "legLF1": 0, "legLF2": 0, "legLF3": 0,
+        init1_dict = {"legRF1": -self.middle_1, "legRF2": 0, "legRF3": 0,
+                      "legLF1": -self.middle_1, "legLF2": 0, "legLF3": 0,
                       "legRB1": -self.middle_1, "legRB2": 0, "legRB3": self.middle_3,
                       "legLB1": -self.middle_1, "legLB2": 0, "legLB3": self.middle_3,
                       "headPan": 0, "headTilt": 0, "neck_joint": 0
@@ -258,6 +265,33 @@ class AiboJointMover(object):
 
         self.INIT_POS_7 = dict(zip(joint_name_list, positions_list))
 
+        init1_dict = {"legRF1": -self.smallb_1, "legRF2": 0, "legRF3": 0,
+                      "legLF1": -self.smallb_1, "legLF2": 0, "legLF3": 0,
+                      "legRB1": -self.small_1, "legRB2": 0, "legRB3": self.middle_3,
+                      "legLB1": -self.small_1, "legLB2": 0, "legLB3": self.middle_3,
+                      "headPan": 0, "headTilt": 0, "neck_joint": 0
+                      }
+        for key, value in init1_dict.iteritems():
+            self.INIT_POS_7[key] = value
+
+
+    def fill_in_initpos8(self, joint_name_list, positions_list):
+
+        self.INIT_POS_8 = dict(zip(joint_name_list, positions_list))
+
+        init1_dict = {"legRF1": -self.smallb_1, "legRF2": 0, "legRF3": 0,
+                      "legLF1": -self.smallb_1, "legLF2": 0, "legLF3": 0,
+                      "legRB1": -self.smallb_1, "legRB2": 0, "legRB3": self.small_3,
+                      "legLB1": -self.smallb_1, "legLB2": 0, "legLB3": self.small_3,
+                      "headPan": 0, "headTilt": 0, "neck_joint": 0
+                      }
+        for key, value in init1_dict.iteritems():
+            self.INIT_POS_8[key] = value
+
+    def fill_in_centerpos(self, joint_name_list, positions_list):
+
+        self.CENTER_POS = dict(zip(joint_name_list, positions_list))
+
         init1_dict = {"legRF1": 0, "legRF2": 0, "legRF3": 0,
                       "legLF1": 0, "legLF2": 0, "legLF3": 0,
                       "legRB1": 0, "legRB2": 0, "legRB3": 0,
@@ -265,8 +299,7 @@ class AiboJointMover(object):
                       "headPan": 0, "headTilt": 0, "neck_joint": 0
                       }
         for key, value in init1_dict.iteritems():
-            self.INIT_POS_7[key] = value
-
+            self.CENTER_POS[key] = value
 
     def aibo_joints_callback(self, msg):
         """
@@ -377,6 +410,13 @@ class AiboJointMover(object):
         legRF3 = Float64()
         legRF3.data = position_dict["legRF3"]
 
+        headPan = Float64()
+        headPan.data = position_dict["headPan"]
+        headTilt = Float64()
+        headTilt.data = position_dict["headTilt"]
+        neck_joint = Float64()
+        neck_joint.data = position_dict["neck_joint"]
+
         self.pub_legLB1_position.publish(legLB1)
         self.pub_legLB2_position.publish(legLB2)
         self.pub_legLB3_position.publish(legLB3)
@@ -391,6 +431,11 @@ class AiboJointMover(object):
         self.pub_legRF1_position.publish(legRF1)
         self.pub_legRF2_position.publish(legRF2)
         self.pub_legRF3_position.publish(legRF3)
+
+        # Head
+        self.pub_headPan_position.publish(headPan)
+        self.pub_headTilt_position.publish(headTilt)
+        self.pub_neck_joint_position.publish(neck_joint)
 
     def generate_step_movement(self, movement_dictionary, angle_step):
 
@@ -466,13 +511,19 @@ class AiboJointMover(object):
         time.sleep(3)
 
         self.move_aibo_leg_joints(self.INIT_POS_5)
-        print "INIT5 Waiting for 3 seconds.."
+        print "INIT_POS_5 Waiting for 3 seconds.."
         time.sleep(3)
         self.move_aibo_leg_joints(self.INIT_POS_6)
-        print "INIT6 Waiting for 3 seconds.."
+        print "INIT_POS_6 Waiting for 3 seconds.."
         time.sleep(3)
         self.move_aibo_leg_joints(self.INIT_POS_7)
-        print "INIT2 Waiting for 3 seconds.."
+        print "INIT_POS_7 Waiting for 3 seconds.."
+        time.sleep(3)
+        self.move_aibo_leg_joints(self.INIT_POS_8)
+        print "INIT_POS_8 Waiting for 3 seconds.."
+        time.sleep(3)
+        self.move_aibo_leg_joints(self.CENTER_POS)
+        print "CENTER_POS Waiting for 3 seconds.."
         time.sleep(3)
 
 

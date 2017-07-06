@@ -2,7 +2,7 @@
 
 	<arg name="rvizconfig" default="$(find aibo_description)/rviz/urdf.rviz" />
 	 
-        <param name="robot_description" textfile="$(find aibo_description)/urdf/aibo_tc_with_transmisions.urdf" />
+        <param name="robot_description" textfile="$(find aibo_description)/urdf/aibo_tc_with_transmisions_real.urdf" />
 
         <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher" />
 
