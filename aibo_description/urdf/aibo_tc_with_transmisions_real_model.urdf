@@ -29,14 +29,14 @@
     <collision name="geom">
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
-          <mesh filename="package://aibo_description/models/aibo/meshes/body_simple.stl"/>
+          <mesh filename="package://aibo_description/meshes/body_simple.stl"/>
       </geometry>
     </collision>
     
     <visual name="visual">
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
-          <mesh filename="package://aibo_description/models/aibo/meshes/body.STL"/>
+          <mesh filename="package://aibo_description/meshes/body.STL"/>
       </geometry>
       <material name="white">
 	<color rgba="1 1 1 1"/>
@@ -57,14 +57,14 @@
     <collision name="geom">
       <origin xyz="-0.052 0.0059 -0.046" rpy="3.14159 -1.5707 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/RF_shoulder_simple.stl"/>
+	<mesh filename="package://aibo_description/meshes/RF_shoulder_simple.stl"/>
       </geometry>
     </collision>
    
     <visual name="visual">
       <origin xyz="-0.052 0.0059 -0.046" rpy="3.14159 -1.5707 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/RF_shoulder.STL"/>
+	<mesh filename="package://aibo_description/meshes/RF_shoulder.STL"/>
       </geometry>
       <material name="grey">
 	<color rgba="0.4 0.4 0.4 1"/>
@@ -109,14 +109,14 @@
     <collision name="geom">'
       <origin xyz="0.00117 -0.0199 -0.046" rpy="3.1416 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/RF_leg1_simple.stl"/>
+	<mesh filename="package://aibo_description/meshes/RF_leg1_simple.stl"/>
       </geometry>
     </collision>
     
     <visual>
       <origin xyz="-0.02303 0.0075 0.0185" rpy="3.1416 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/RF_leg1.STL"/>
+	<mesh filename="package://aibo_description/meshes/RF_leg1.STL"/>
       </geometry>
       <material name="white">
 	<color rgba="1 1 1 1"/>
@@ -161,14 +161,14 @@
      <collision name="geom">
       <origin xyz="-0.0127 0.042 0.0125" rpy="3.1416 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/F_leg2_simple.stl"/>
+	<mesh filename="package://aibo_description/meshes/F_leg2_simple.stl"/>
       </geometry>
     </collision>
         
     <visual>
       <origin xyz="-0.0127 0.042 0.0125" rpy="3.1416 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/F_leg2.STL"/>
+	<mesh filename="package://aibo_description/meshes/F_leg2.STL"/>
       </geometry>
       <material name="grey">
 	<color rgba="0.4 0.4 0.4 1"/>
@@ -220,7 +220,7 @@
     <visual>
       <origin xyz="-0.0124 0.0221 0.0125" rpy="3.14159 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/F_paw.STL"/>
+	<mesh filename="package://aibo_description/meshes/F_paw.STL"/>
       </geometry>
       <material name="dark grey">
 	<color rgba="0.102 0.102 0.102 1"/>
@@ -257,14 +257,14 @@
     <collision name="geom">
       <origin xyz="-0.0002 0.0252 0.003" rpy="3.14159 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/LF_shoulder_simple.stl"/>
+	<mesh filename="package://aibo_description/meshes/LF_shoulder_simple.stl"/>
       </geometry>
     </collision>
    
     <visual name="visual">
       <origin xyz="-0.052 0.0329 0.0509" rpy="3.14159 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/LF_shoulder.STL"/>
+	<mesh filename="package://aibo_description/meshes/LF_shoulder.STL"/>
       </geometry>
       <material name="grey">
 	<color rgba="0.4 0.4 0.4 1"/>
@@ -309,14 +309,14 @@
     <collision name="geom">
       <origin xyz="0.00107 0.0198 -0.0459" rpy="3.1416 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/LF_leg1_simple.stl"/>
+	<mesh filename="package://aibo_description/meshes/LF_leg1_simple.stl"/>
       </geometry>
     </collision>
     
     <visual>
       <origin xyz="-0.01293 0.0262 0.0184" rpy="3.1416 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/LF_leg1.STL"/>
+	<mesh filename="package://aibo_description/meshes/LF_leg1.STL"/>
       </geometry>
       <material name="white">
 	<color rgba="1 1 1 1"/>
@@ -361,14 +361,14 @@
     <collision name="geom">
       <origin xyz="-0.0127 0.04666 0.0125" rpy="3.1416 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/F_leg2_simple.stl"/>
+	<mesh filename="package://aibo_description/meshes/F_leg2_simple.stl"/>
       </geometry>
     </collision>
         
     <visual>
       <origin xyz="-0.0127 0.0466 0.0125" rpy="3.1416 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/F_leg2.STL"/>
+	<mesh filename="package://aibo_description/meshes/F_leg2.STL"/>
       </geometry>
       <material name="grey">
 	<color rgba="0.4 0.4 0.4 1"/>
@@ -420,7 +420,7 @@
     <visual>
       <origin xyz="-0.0124 0.0267 0.0125" rpy="3.14159 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/F_paw.STL"/>
+	<mesh filename="package://aibo_description/meshes/F_paw.STL"/>
       </geometry>
       <material name="dark grey">
 	<color rgba="0.102 0.102 0.102 1"/>
@@ -457,14 +457,14 @@
     <collision name="geom">
       <origin xyz="-0.0003 0.0017 0.0042" rpy="3.14159 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/RB_shoulder_simple.stl"/>
+	<mesh filename="package://aibo_description/meshes/RB_shoulder_simple.stl"/>
       </geometry>
     </collision>
    
     <visual name="visual">
       <origin xyz="-0.0395 0.006 0.039" rpy="3.14159 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/RB_shoulder.STL"/>
+	<mesh filename="package://aibo_description/meshes/RB_shoulder.STL"/>
       </geometry>
       <material name="grey">
 	<color rgba="0.4 0.4 0.4 1"/>
@@ -509,14 +509,14 @@
     <collision name="geom">
       <origin xyz="-0.0029 -0.01955 -0.0451" rpy="3.1416 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/RB_leg1_simple.stl"/>
+	<mesh filename="package://aibo_description/meshes/RB_leg1_simple.stl"/>
       </geometry>
     </collision>
     
     <visual>
       <origin xyz="-0.0275 -0.013 0.0185" rpy="3.1416 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/RB_leg1.STL"/>
+	<mesh filename="package://aibo_description/meshes/RB_leg1.STL"/>
       </geometry>
       <material name="white">
 	<color rgba="1 1 1 1"/>
@@ -561,14 +561,14 @@
      <collision name="geom">
       <origin xyz="-0.0205 0.0088 -0.0388" rpy="3.1416 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/B_leg2_simple.stl"/>
+	<mesh filename="package://aibo_description/meshes/B_leg2_simple.stl"/>
       </geometry>
     </collision>
     
     <visual>
       <origin xyz="-0.0127 0.0427 0.0125" rpy="3.1416 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/B_leg2.STL"/>
+	<mesh filename="package://aibo_description/meshes/B_leg2.STL"/>
       </geometry>
       <material name="grey">
 	<color rgba="0.4 0.4 0.4 1"/>
@@ -619,7 +619,7 @@
     <visual>
       <origin xyz="-0.0245 0.042 0.024" rpy="3.14159 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/B_paw.STL"/>
+	<mesh filename="package://aibo_description/meshes/B_paw.STL"/>
       </geometry>
       <material name="dark grey">
 	<color rgba="0.102 0.102 0.102 1"/>
@@ -656,14 +656,14 @@
     <collision name="geom">
       <origin xyz="-0.0395 0.02956 0.039" rpy="3.14159 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/LB_shoulder_simple.stl"/>
+	<mesh filename="package://aibo_description/meshes/LB_shoulder_simple.stl"/>
       </geometry>
     </collision>
    
     <visual name="visual">
       <origin xyz="-0.0395 0.02956 0.039" rpy="3.14159 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/LB_shoulder.STL"/>
+	<mesh filename="package://aibo_description/meshes/LB_shoulder.STL"/>
       </geometry>
       <material name="grey">
 	<color rgba="0.4 0.4 0.4 1"/>
@@ -708,14 +708,14 @@
     <collision name="geom">
       <origin xyz="-0.0275 0.02686 0.0185" rpy="3.1416 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/LB_leg1_simple.stl"/>
+	<mesh filename="package://aibo_description/meshes/LB_leg1_simple.stl"/>
       </geometry>
     </collision>
     
     <visual>
       <origin xyz="-0.0275 0.02686 0.0185" rpy="3.1416 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/LB_leg1.STL"/>
+	<mesh filename="package://aibo_description/meshes/LB_leg1.STL"/>
       </geometry>
       <material name="white">
 	<color rgba="1 1 1 1"/>
@@ -760,14 +760,14 @@
      <collision name="geom">
       <origin xyz="-0.0205 -0.0097 -0.0388" rpy="3.1416 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/B_leg2_simple.stl"/>
+	<mesh filename="package://aibo_description/meshes/B_leg2_simple.stl"/>
       </geometry>
     </collision>
     
     <visual>
       <origin xyz="-0.0127 0.0242 0.0125" rpy="3.1416 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/B_leg2.STL"/>
+	<mesh filename="package://aibo_description/meshes/B_leg2.STL"/>
       </geometry>
       <material name="grey">
 	<color rgba="0.4 0.4 0.4 1"/>
@@ -818,7 +818,7 @@
     <visual>
       <origin xyz="-0.0245 0.0227 0.024" rpy="3.14159 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/B_paw.STL"/>
+	<mesh filename="package://aibo_description/meshes/B_paw.STL"/>
       </geometry>
       <material name="dark grey">
 	<color rgba="0.102 0.102 0.102 1"/>
@@ -908,14 +908,14 @@
     <collision>
       <origin xyz="-0.015 0.0248 0.115" rpy="3.14159 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/tail_simple.stl"/>
+	<mesh filename="package://aibo_description/meshes/tail_simple.stl"/>
       </geometry>
     </collision>
     -->
     <visual>
       <origin xyz="-0.015 0.0248 0.115" rpy="3.14159 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/tail.STL"/>
+	<mesh filename="package://aibo_description/meshes/tail.STL"/>
       </geometry>
       <material name="grey">
 	<color rgba="0.4 0.4 0.4 1"/>
@@ -966,7 +966,7 @@
     <visual>
       <origin xyz="0.120935 -0.0471 0.11605415" rpy="0 -2.25147474 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/neck.STL"/>
+	<mesh filename="package://aibo_description/meshes/neck.STL"/>
       </geometry>
       <material name="grey">
 	<color rgba="0.4 0.4 0.4 1"/>
@@ -1057,14 +1057,14 @@
     <collision>
       <origin xyz="-0.09 0.053 0.03" rpy="3.14159 -0.44506 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/head_simple.stl"/>
+	<mesh filename="package://aibo_description/meshes/head_simple.stl"/>
       </geometry>
     </collision>
     
     <visual>
       <origin xyz="-0.09 0.053 0.03" rpy="3.14159 -0.44506 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/head.STL"/>
+	<mesh filename="package://aibo_description/meshes/head.STL"/>
       </geometry>
       <material name="white">
 	<color rgba="1 1 1 1"/>
@@ -1161,14 +1161,14 @@
     <collision>
       <origin xyz="-0.0409 0.06 0.028" rpy="3.14159 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/R_ear_simple.stl"/>
+	<mesh filename="package://aibo_description/meshes/R_ear_simple.stl"/>
       </geometry>
     </collision>
     -->
     <visual>
       <origin xyz="-0.0409 0.06 0.028" rpy="3.14159 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/R_ear.STL"/>
+	<mesh filename="package://aibo_description/meshes/R_ear.STL"/>
       </geometry>
       <material name="grey">
 	<color rgba="0.4 0.4 0.4 1"/>
@@ -1263,14 +1263,14 @@
     <collision>
       <origin xyz="-0.0409 0.0127 0.028" rpy="3.14159 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/L_ear_simple.stl"/>
+	<mesh filename="package://aibo_description/meshes/L_ear_simple.stl"/>
       </geometry>
     </collision>
     -->
     <visual>
       <origin xyz="-0.0409 0.0127 0.028" rpy="3.14159 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/L_ear.STL"/>
+	<mesh filename="package://aibo_description/meshes/L_ear.STL"/>
       </geometry>
       <material name="grey">
 	<color rgba="0.4 0.4 0.4 1"/>
@@ -1314,14 +1314,14 @@
     <collision>
       <origin xyz="-0.002 0.0145 -0.002" rpy="3.14159 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/mouth_simple.stl"/>
+	<mesh filename="package://aibo_description/meshes/mouth_simple.stl"/>
       </geometry>
     </collision>
     
     <visual>
       <origin xyz="-0.002 0.0145 -0.002" rpy="3.14159 0 0"/>
       <geometry>
-	<mesh filename="package://aibo_description/models/aibo/meshes/mouth.STL"/>
+	<mesh filename="package://aibo_description/meshes/mouth.STL"/>
       </geometry>
       <material name="dark grey">
 	<color rgba="0.102 0.102 0.102 1"/>
