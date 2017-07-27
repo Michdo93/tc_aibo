@@ -11,16 +11,18 @@
         <arg name="z" default="0.2" />
         
         
-        <arg name="robot_name" default="aiboERS7" />
-        
-        
         <rosparam file="$(find aibo_description)/config/aibo_control.yaml" command="load" ns="/aibo_tc"/>
         
-        <param name="/aibo_tc/robot_description" command="cat $(arg urdf_robot_file)" />
         
+        <include file="$(find aibo_description)/launch/aibo_tc_spawn.launch">
+            <arg name="x" default="0"/>
+            <arg name="y" default="0"/>
+            <arg name="z" default="0.11"/>
+            <arg name="roll" default="0"/>
+            <arg name="pitch" default="0"/>
+            <arg name="yaw" default="0"/>
+        </include>
         
-        <node name="urdf_spawner_aibo" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
-        args="-urdf -x $(arg x) -y $(arg y) -z $(arg z)  -model $(arg robot_name) -param /aibo_tc/robot_description"/>
         
         <node name="robot_state_publisher_aibo_tc" pkg="robot_state_publisher" type="robot_state_publisher"
         respawn="false" output="screen">
