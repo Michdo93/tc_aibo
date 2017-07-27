@@ -9,18 +9,20 @@
         <arg name="x" default="0.0" />
         <arg name="y" default="0.0" />
         <arg name="z" default="0.2" />
-        
+        <arg name="roll" default="0"/>
+        <arg name="pitch" default="0"/>
+        <arg name="yaw" default="1.57"/>
         
         <rosparam file="$(find aibo_description)/config/aibo_control.yaml" command="load" ns="/aibo_tc"/>
         
         
         <include file="$(find aibo_description)/launch/aibo_tc_spawn.launch">
-            <arg name="x" default="0"/>
-            <arg name="y" default="0"/>
-            <arg name="z" default="0.11"/>
-            <arg name="roll" default="0"/>
-            <arg name="pitch" default="0"/>
-            <arg name="yaw" default="0"/>
+            <arg name="x" value="$(arg x)" />
+            <arg name="y" value="$(arg y)" />
+            <arg name="z" value="$(arg z)" />
+            <arg name="roll" value="$(arg roll)"/>
+            <arg name="pitch" value="$(arg pitch)"/>
+            <arg name="yaw" value="$(arg yaw)" />
         </include>
         
         
