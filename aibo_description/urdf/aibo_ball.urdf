@@ -5,7 +5,7 @@
     </material>
     
     
-    <link name="roll_M1_link">
+    <link name="ball_link">
         <!-- Inertial for gazebo to take it into account, Put 1gr weight -->
         <inertial>
             <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -30,7 +30,7 @@
     </link>
     <!-- This is for color and physical properties in Gazebo, color won't work with the material tag in gazebo
     only for URDF coloring -->
-    <gazebo reference="roll_M1_link">
+    <gazebo reference="ball_link">
         <kp>1000000.0</kp>
         <kd>1000000.0</kd>
         <mu1>1.0</mu1>
