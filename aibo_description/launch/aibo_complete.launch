@@ -63,5 +63,8 @@
         
     </group>
 
+
+    <include file="$(find aibo_description)/launch/aibo_fake_make_movable.launch"/>
+
 </launch>
 

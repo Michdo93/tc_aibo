@@ -1,4 +1,3 @@
-<?xml version="1.0" ?>
 <sdf version="1.4">
   
   <world name="default">
@@ -10,12 +9,80 @@
       <uri>model://sun</uri>
     </include>
 
-    <gui fullscreen='0'>
-      <camera name='user_camera'>
+    <gui fullscreen="0">
+      <camera name="user_camera">
         <pose>1.07509 -0.846899 0.579813 1.44554e-17 0.283643 2.28419</pose>
         <view_controller>orbit</view_controller>
       </camera>
     </gui>
 
-  </world>
+  <model name="oliveeye">
+    <link name="link">
+      <inertial>
+        <pose frame="">0 -0.1 0.95 0 -0 0</pose>
+        <mass>80</mass>
+        <inertia>
+          <ixx>24.88</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>25.73</iyy>
+          <iyz>0</iyz>
+          <izz>2.48</izz>
+        </inertia>
+      </inertial>
+      <collision name="bottom">
+        <pose frame="">0 -0.1 0.01 0 -0 1.57</pose>
+        <geometry>
+          <box>
+            <size>0.5 0.35 0.02</size>
+          </box>
+        </geometry>
+        <max_contacts>10</max_contacts>
+        <surface>
+          <contact>
+            <ode />
+          </contact>
+          <bounce />
+          <friction>
+            <torsional>
+              <ode />
+            </torsional>
+            <ode />
+          </friction>
+        </surface>
+      </collision>
+      <collision name="person">
+        <pose frame="">0 0 0.02 0.04 -0 1.57</pose>
+        <geometry>
+          <mesh>
+            <uri>model://person_standing/meshes/standingv2.dae</uri>
+          </mesh>
+        </geometry>
+        <max_contacts>10</max_contacts>
+        <surface>
+          <contact>
+            <ode />
+          </contact>
+          <bounce />
+          <friction>
+            <torsional>
+              <ode />
+            </torsional>
+            <ode />
+          </friction>
+        </surface>
+      </collision>
+      <visual name="visual">
+        <pose frame="">0 0 0.02 0.04 -0 1.57</pose>
+        <geometry>
+          <mesh>
+            <uri>model://person_standing/meshes/standingv2.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <self_collide>0</self_collide>
+      <kinematic>0</kinematic>
+    </link>
+    <pose frame="">-2 0 0 0 -0 0</pose>
+  </model></world>
 </sdf>
