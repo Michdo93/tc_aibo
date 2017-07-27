@@ -19,8 +19,8 @@
         </geometry>
         <material>
           <script>
-            <uri>model://my_model</uri>
-            <name>Gazebo/Green</name>
+            <uri>model://aibo_ball/materials/gazebo.material</uri>
+            <name>Gazebo/Pink</name>
           </script>
         </material>
       </visual>
