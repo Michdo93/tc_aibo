@@ -33,7 +33,6 @@
         <kd>1000000.0</kd>
         <mu1>1.0</mu1>
         <mu2>1.0</mu2>
-        <material>Gazebo/White</material>
     </gazebo>
 
 </robot>
