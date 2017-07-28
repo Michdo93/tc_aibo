@@ -46,14 +46,18 @@
   <build_depend>sensor_msgs</build_depend>
   <build_depend>tf</build_depend>
   <build_depend>urdf</build_depend>
+  <build_depend>face_recognition_tc</build_depend>
+  <build_depend>person_sim</build_depend>
+  
   <run_depend>gazebo_ros</run_depend>
   <run_depend>roscpp</run_depend>
   <run_depend>rospy</run_depend>
   <run_depend>sensor_msgs</run_depend>
   <run_depend>tf</run_depend>
   <run_depend>urdf</run_depend>
-
-
+  <run_depend>face_recognition_tc</run_depend>
+  <run_depend>person_sim</run_depend>
+  
   <!-- The export tag contains other, unspecified, tags -->
   <export>
     <!-- Other tools can request additional information be placed here -->
