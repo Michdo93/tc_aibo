@@ -1,4 +1,4 @@
-material line/simple2
+material line/simple
 {
   receive_shadows on
 	technique
@@ -11,7 +11,7 @@ material line/simple2
 
 			texture_unit
 			{
-				texture aiboline2.png
+				texture aiboline.png
 				filtering anistropic
         max_anisotropy 16
 			}

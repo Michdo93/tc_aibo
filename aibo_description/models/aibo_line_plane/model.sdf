@@ -34,7 +34,7 @@
           <script>
             <uri>model://aibo_line_plane/materials/scripts</uri>
             <uri>model://aibo_line_plane/materials/textures</uri>
-            <name>line/simple2</name>
+            <name>line/simple</name>
           </script>
         </material>
       </visual>
