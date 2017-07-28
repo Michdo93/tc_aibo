@@ -4,30 +4,29 @@
     <arg name="urdf_robot_file" default="$(find aibo_description)/urdf/aibo_tc_with_transmisions_real_model_platform_v2.urdf" />
     <param name="robot_description" command="cat $(arg urdf_robot_file)" />
 
-    <group ns="aibo_tc">
-        <!-- Spawn Part -->
-        <arg name="x" default="0.0" />
-        <arg name="y" default="0.0" />
-        <arg name="z" default="0.2" />
-        <arg name="roll" default="0"/>
-        <arg name="pitch" default="0"/>
-        <arg name="yaw" default="1.57"/>
+    
+    <!-- Spawn Part -->
+    <arg name="x" default="0.0" />
+    <arg name="y" default="0.0" />
+    <arg name="z" default="0.2" />
+    <arg name="roll" default="0"/>
+    <arg name="pitch" default="0"/>
+    <arg name="yaw" default="1.57"/>
+    
+    <include file="$(find aibo_description)/launch/aibo_tc_spawn.launch">
+        <arg name="x" value="$(arg x)" />
+        <arg name="y" value="$(arg y)" />
+        <arg name="z" value="$(arg z)" />
+        <arg name="roll" value="$(arg roll)"/>
+        <arg name="pitch" value="$(arg pitch)"/>
+        <arg name="yaw" value="$(arg yaw)" />
+        <arg name="urdf_robot_file" value="$(arg urdf_robot_file)" />
+        <arg name="robot_name" value="aiboERS7" />
+    </include>
         
+    <group ns="aibo_tc">   
         <rosparam file="$(find aibo_description)/config/aibo_control.yaml" command="load" ns="/aibo_tc"/>
-        
-        
-        <include file="$(find aibo_description)/launch/aibo_tc_spawn.launch">
-            <arg name="x" value="$(arg x)" />
-            <arg name="y" value="$(arg y)" />
-            <arg name="z" value="$(arg z)" />
-            <arg name="roll" value="$(arg roll)"/>
-            <arg name="pitch" value="$(arg pitch)"/>
-            <arg name="yaw" value="$(arg yaw)" />
-            <arg name="urdf_robot_file" value="$(arg urdf_robot_file)" />
-            <arg name="robot_name" value="aiboERS7" />
-        </include>
-        
-        
+    
         <node name="robot_state_publisher_aibo_tc" pkg="robot_state_publisher" type="robot_state_publisher"
         respawn="false" output="screen">
             <param name="publish_frequency" type="double" value="5.0" />
