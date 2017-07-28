@@ -3,7 +3,21 @@
 <launch>  
   <include file="$(find aibo_description)/launch/aibo_tc_start_world.launch"/>
   
-  <include file="$(find aibo_description)/launch/aibo_complete.launch"/>
+  <include file="$(find aibo_description)/launch/aibo_complete_v2.launch"/>
+  
+  
+  <include file="$(find aibo_description)/launch/aibo_ball_spawn.launch">
+        <arg name="x" default="0"/>
+        <arg name="y" default="0.8"/>
+        <arg name="z" default="0.2"/>
+  </include>
+  
+  <include file="$(find aibo_description)/launch/aibo_bone_spawn.launch">
+        <arg name="x" default="0.05"/>
+        <arg name="y" default="0.9"/>
+        <arg name="z" default="0.2"/>
+  </include>
+  
   
   <include file="$(find person_sim)/launch/spawn_person.launch">
         <arg name="sdf_robot_file" value="$(find person_sim)/models/oliveeye/model.sdf"/>
@@ -29,20 +43,5 @@
     <include file="$(find face_recognition_tc)/launch/make_person_movable.launch">
         <arg name="robot_name" value="timmyeye" />
     </include>
-    
-    <include file="$(find aibo_description)/launch/aibo_ball_spawn.launch">
-        <arg name="x" default="0"/>
-        <arg name="y" default="0.8"/>
-        <arg name="z" default="0.2"/>
-    </include>
-    
-    <include file="$(find aibo_description)/launch/aibo_bone_spawn.launch">
-        <arg name="x" default="0"/>
-        <arg name="y" default="1.8"/>
-        <arg name="z" default="0.2"/>
-        <arg name="roll" default="0"/>
-        <arg name="pitch" default="0"/>
-        <arg name="yaw" default="0"/>
-    </include>
-  
+
 </launch>
