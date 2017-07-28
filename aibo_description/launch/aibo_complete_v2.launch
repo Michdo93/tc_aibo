@@ -23,6 +23,8 @@
             <arg name="roll" value="$(arg roll)"/>
             <arg name="pitch" value="$(arg pitch)"/>
             <arg name="yaw" value="$(arg yaw)" />
+            <arg name="urdf_robot_file" value="$(arg urdf_robot_file)" />
+            <arg name="robot_name" value="aiboERS7" />
         </include>
         
         

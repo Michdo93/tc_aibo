@@ -1385,45 +1385,16 @@
     </transmission>
 
 
-  <link name="camera_link">
+    <link name="optical_frame" />
     
-    <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-	<box size="0.01 0.01 0.01" />
-      </geometry>
-    </collision>
-    
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-	<box size="0.01 0.01 0.01" />
-      </geometry>
-      <material name="red">
-	<color rgba="0.8 0 0 1" />
-      </material>
-    </visual>
-    
-    <inertial>
-      <mass value="1e-5" />
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6" />
-    </inertial>
-    
-  </link>
-  
-  <joint type="fixed" name="camera_joint">
-    
-    <axis xyz="1 0 0" />
-    <origin xyz="0.105 -0.00261 0.031" rpy="0 -0.44506 0" />
+    <joint name="optical_frame_joint" type="fixed">
+    <origin rpy="-1.57079632679 0 -1.57079632679" xyz="0.12 0 0.031" />
     <parent link="head" />
-    <child link="camera_link" />
+    <child link="optical_frame" />
+    </joint>
     
-  </joint>
-
-  
-  <!-- Primesense Carmine 1.09 -->
-  <gazebo reference="camera_link">
+    <!-- Primesense Carmine 1.09 -->
+    <gazebo reference="head">
     <sensor type="depth" name="camera">
       <always_on>true</always_on>
       <update_rate>15.0</update_rate>
@@ -1450,7 +1421,7 @@
         <depthImageTopicName>/head_camera/depth_registered/image_raw</depthImageTopicName>
         <depthImageCameraInfoTopicName>/head_camera/depth_registered/camera_info</depthImageCameraInfoTopicName>
         <pointCloudTopicName>/head_camera/depth_registered/points</pointCloudTopicName>
-        <frameName>camera_link</frameName>
+        <frameName>optical_frame</frameName>
         <pointCloudCutoff>0.35</pointCloudCutoff>
         <pointCloudCutoffMax>4.5</pointCloudCutoffMax>
         <CxPrime>0</CxPrime>
@@ -1460,6 +1431,6 @@
         <hackBaseline>0</hackBaseline>
       </plugin>
     </sensor>
-  </gazebo>
-  
+    </gazebo>
+
 </robot>
