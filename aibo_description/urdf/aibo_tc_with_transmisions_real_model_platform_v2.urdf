@@ -1392,7 +1392,7 @@
     <parent link="head" />
     <child link="optical_frame" />
     </joint>
-    
+
     <!-- Primesense Carmine 1.09 -->
     <gazebo reference="head">
     <sensor type="depth" name="camera">
