@@ -667,10 +667,6 @@ class AiboJointMover(object):
         time.sleep(3)
 
 
-
-
-
-
     def movement_random_loop(self):
         """
         Executed movements in a random way
@@ -682,6 +678,20 @@ class AiboJointMover(object):
             r.sleep()
             print "Waiting..."
             self.aibo_walk_sequence()
+    
+    def aibo_init_pose(self):
+        """
+        Sets aibo in stable pose
+        """
+        rospy.loginfo("Starting Aibo...")
+        self.move_aibo_leg_joints(self.CENTER_POS)
+        print "CENTER_POS Waiting for 3 seconds.."
+        time.sleep(3)
+
+        self.move_aibo_leg_joints(self.CENTER_POS)
+        print "CENTER_POS Waiting for 3 seconds.."
+        time.sleep(3)
+        rospy.loginfo("Aibo Ready...")
 
 if __name__ == "__main__":
     aibo_jointmover_object = AiboJointMover()

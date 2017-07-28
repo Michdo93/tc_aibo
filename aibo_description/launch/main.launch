@@ -5,6 +5,8 @@
   
   <include file="$(find aibo_description)/launch/aibo_complete_v2.launch"/>
   
+  <node name="init_aibo_position" pkg="aibo_description" type="init_aibo.py" output="screen"/>
+  
   
   <include file="$(find aibo_description)/launch/aibo_ball_spawn.launch">
         <arg name="x" default="0"/>
