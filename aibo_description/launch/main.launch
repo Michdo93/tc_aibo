@@ -15,8 +15,8 @@
   </include>
   
   <include file="$(find aibo_description)/launch/aibo_bone_spawn.launch">
-        <arg name="x" default="0.05"/>
-        <arg name="y" default="0.9"/>
+        <arg name="x" default="-4.0"/>
+        <arg name="y" default="4.0"/>
         <arg name="z" default="0.2"/>
   </include>
   
@@ -45,5 +45,8 @@
     <include file="$(find face_recognition_tc)/launch/make_person_movable.launch">
         <arg name="robot_name" value="timmyeye" />
     </include>
+
+    <include file="$(find aibo_description)/launch/move_timmy_cicles.launch"/>
+
 
 </launch>
