@@ -6,12 +6,12 @@
 
     
     <!-- Spawn Part -->
-    <arg name="x" default="-1.5" />
-    <arg name="y" default="-2.8" />
+    <arg name="x" default="2.0" />
+    <arg name="y" default="0.0" />
     <arg name="z" default="0.15" />
     <arg name="roll" default="0"/>
     <arg name="pitch" default="0"/>
-    <arg name="yaw" default="0.7"/>
+    <arg name="yaw" default="3.14"/>
     
     <include file="$(find aibo_description)/launch/aibo_tc_spawn.launch">
         <arg name="x" value="$(arg x)" />

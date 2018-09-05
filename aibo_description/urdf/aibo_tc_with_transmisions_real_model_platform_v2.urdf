@@ -1412,8 +1412,8 @@
         <image>
           <!-- openni_kinect plugin works only with BGR8 -->
           <format>B8G8R8</format>
-          <width>400</width>
-          <height>400</height>
+          <width>640</width>
+          <height>480</height>
         </image>
         <clip>
           <near>0.05</near>
