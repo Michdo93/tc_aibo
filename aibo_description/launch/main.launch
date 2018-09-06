@@ -38,6 +38,13 @@
         <arg name="z" value="0.0" />
         <arg name="yaw" value="0.0" />
     </include>
+    
+    <include file="$(find person_sim)/launch/init_standing_person.launch">
+        <arg name="x" value="0.0" />
+        <arg name="y" value="2.0" />
+        <arg name="z" value="0.0" />
+        <arg name="yaw" value="0.7" />
+    </include>
 
     <include file="$(find face_recognition_tc)/launch/make_person_movable.launch">
         <arg name="robot_name" value="oliveeye" />
