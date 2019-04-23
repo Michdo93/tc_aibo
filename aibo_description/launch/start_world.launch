@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<launch>
+  <include file="$(find aibo_description)/launch/aibo_tc_start_world.launch"/>
+</launch>

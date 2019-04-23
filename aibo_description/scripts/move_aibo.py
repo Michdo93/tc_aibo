@@ -41,7 +41,7 @@ type: std_msgs/Float64
 class AiboJointMover(object):
 
     def __init__(self):
-        rospy.init_node('aibo_jointmover_demo', anonymous=True)
+        
         rospy.loginfo("aibo JointMover Initialising...")
 
         # LEFT SIDE
@@ -461,8 +461,8 @@ class AiboJointMover(object):
         """
         joint_reading = self.aibo_joint_dictionary.get(joint_name)
         if not joint_reading:
-            print "self.aibo_joint_dictionary="+str(self.aibo_joint_dictionary)
-            print "joint_name===>"+str(joint_name)
+            rospy.loginfo("self.aibo_joint_dictionary="+str(self.aibo_joint_dictionary))
+            rospy.loginfo("joint_name===>"+str(joint_name))
             assert "There is no data about that joint"
         clean_joint_reading = self.convert_angle_to_unitary(angle=joint_reading)
         clean_value = self.convert_angle_to_unitary(angle=value)
@@ -470,12 +470,12 @@ class AiboJointMover(object):
         dif_angles = self.assertAlmostEqualAngles(clean_joint_reading, clean_value)
         similar = dif_angles <= error
 
-        print "ACTUAL JOINT VALUE ="+str(joint_reading)
-        print "DESIRED JOINT VALUE =" + str(value)
-        print "ACTUAL JOINT clean="+str(clean_joint_reading)
-        print "DESIRED JOINT clean="+str(clean_value)
-        print "dif_angles="+str(dif_angles)
-        print "similar=" + str(similar)
+        rospy.loginfo("ACTUAL JOINT VALUE ="+str(joint_reading))
+        rospy.loginfo("DESIRED JOINT VALUE =" + str(value))
+        rospy.loginfo("ACTUAL JOINT clean="+str(clean_joint_reading))
+        rospy.loginfo("DESIRED JOINT clean="+str(clean_value))
+        rospy.loginfo("dif_angles="+str(dif_angles))
+        rospy.loginfo("similar=" + str(similar))
 
         return similar, dif_angles
 
@@ -549,7 +549,7 @@ class AiboJointMover(object):
 
         finished = True
         for key, value in movement_dictionary.iteritems():
-            print "@@@   Joint ="+str(key)
+            rospy.loginfo("@@@   Joint ="+str(key))
             self.INIT_POS_7[key] = value
             """
             similar, dif_angles = self.aibo_check_continuous_joint_value(joint_name=key,
@@ -557,24 +557,24 @@ class AiboJointMover(object):
                                                                          error=0.1)
             """
             difference = value - self.aibo_joint_dictionary.get(key)
-            print "des value = " + str(value)
-            print "actual value = " + str(self.aibo_joint_dictionary.get(key))
-            print "DIFFERENCE = "+str(difference)
+            rospy.loginfo("des value = " + str(value))
+            rospy.loginfo("actual value = " + str(self.aibo_joint_dictionary.get(key)))
+            rospy.loginfo("DIFFERENCE = "+str(difference))
             similar = abs(difference) <= 0.1
             if not similar:
                 finished = False
                 if difference >= 0:
-                    print "DESIRED ANGLE IS BIGGER"
+                    rospy.loginfo("DESIRED ANGLE IS BIGGER")
                     increment = angle_step
                 else:
-                    print "DESIRED ANGLE IS SMALLER"
+                    rospy.loginfo("DESIRED ANGLE IS SMALLER")
                     increment = -angle_step
             else:
-                print "SIMILAR NO INCREMENT"
+                rospy.loginfo("SIMILAR NO INCREMENT")
                 increment = 0
 
             final_value = self.aibo_joint_dictionary.get(key) + increment
-            print "FINAL VALUE = "+str(final_value)
+            rospy.loginfo("FINAL VALUE = "+str(final_value))
             self.aibo_desired_joint_dictionary[key] = final_value
 
         return self.aibo_desired_joint_dictionary, finished
@@ -587,7 +587,7 @@ class AiboJointMover(object):
         rate_interval = rospy.Rate(step_frequency)
         movement_finished = False
         while not movement_finished:
-            print "############ STEP ###############"
+            rospy.loginfo("############ STEP ###############")
             step_movement, movement_finished = self.generate_step_movement(movement_dictionary, angle_step)
             if not movement_finished:
                 self.move_aibo_leg_joints(step_movement)
@@ -603,35 +603,35 @@ class AiboJointMover(object):
         """
 
         self.move_aibo_leg_joints(self.INIT_POS_1)
-        print "INIT1 Waiting for 3 seconds.."
+        rospy.loginfo("INIT1 Waiting for 3 seconds..")
         time.sleep(3)
 
         self.move_aibo_leg_joints(self.INIT_POS_2)
-        print "INIT2 Waiting for 3 seconds.."
+        rospy.loginfo("INIT2 Waiting for 3 seconds..")
         time.sleep(3)
 
         self.move_aibo_leg_joints(self.INIT_POS_3)
-        print "INIT3 Waiting for 3 seconds.."
+        rospy.loginfo("INIT3 Waiting for 3 seconds..")
         time.sleep(3)
 
         self.move_aibo_leg_joints(self.INIT_POS_4)
-        print "INIT4 Waiting for 3 seconds.."
+        rospy.loginfo("INIT4 Waiting for 3 seconds..")
         time.sleep(3)
 
         self.move_aibo_leg_joints(self.INIT_POS_5)
-        print "INIT_POS_5 Waiting for 3 seconds.."
+        rospy.loginfo("INIT_POS_5 Waiting for 3 seconds..")
         time.sleep(3)
         self.move_aibo_leg_joints(self.INIT_POS_6)
-        print "INIT_POS_6 Waiting for 3 seconds.."
+        rospy.loginfo("INIT_POS_6 Waiting for 3 seconds..")
         time.sleep(3)
         self.move_aibo_leg_joints(self.INIT_POS_7)
-        print "INIT_POS_7 Waiting for 3 seconds.."
+        rospy.loginfo("INIT_POS_7 Waiting for 3 seconds..")
         time.sleep(3)
         self.move_aibo_leg_joints(self.INIT_POS_8)
-        print "INIT_POS_8 Waiting for 3 seconds.."
+        rospy.loginfo("INIT_POS_8 Waiting for 3 seconds..")
         time.sleep(3)
         self.move_aibo_leg_joints(self.CENTER_POS)
-        print "CENTER_POS Waiting for 3 seconds.."
+        rospy.loginfo("CENTER_POS Waiting for 3 seconds..")
         time.sleep(3)
 
 
@@ -642,28 +642,28 @@ class AiboJointMover(object):
         :return:
         """
         self.move_aibo_leg_joints(self.CENTER_POS)
-        print "CENTER_POS Waiting for 3 seconds.."
+        rospy.loginfo("CENTER_POS Waiting for 3 seconds..")
         time.sleep(3)
 
 
         #self.move_aibo_leg_joints(self.WALK_INIT_POS_1)
-        #print "INIT1 Waiting for 3 seconds.."
+        #rospy.loginfo("INIT1 Waiting for 3 seconds.."
         #time.sleep(3)
 
         self.move_aibo_leg_joints(self.WALK_POS_1)
-        print "INIT1 Waiting for 3 seconds.."
+        rospy.loginfo("INIT1 Waiting for 3 seconds..")
         time.sleep(3)
 
         self.move_aibo_leg_joints(self.WALK_POS_2)
-        print "INIT1 Waiting for 3 seconds.."
+        rospy.loginfo("INIT1 Waiting for 3 seconds..")
         time.sleep(3)
 
         self.move_aibo_leg_joints(self.WALK_POS_3)
-        print "INIT1 Waiting for 3 seconds.."
+        rospy.loginfo("INIT1 Waiting for 3 seconds..")
         time.sleep(3)
 
         self.move_aibo_leg_joints(self.WALK_POS_4)
-        print "INIT1 Waiting for 3 seconds.."
+        rospy.loginfo("INIT1 Waiting for 3 seconds..")
         time.sleep(3)
 
 
@@ -676,7 +676,7 @@ class AiboJointMover(object):
         r = rospy.Rate(1)
         while not rospy.is_shutdown():
             r.sleep()
-            print "Waiting..."
+            rospy.loginfo("Waiting...")
             self.aibo_walk_sequence()
     
     def aibo_init_pose(self):
@@ -685,15 +685,16 @@ class AiboJointMover(object):
         """
         rospy.loginfo("Starting Aibo...")
         self.move_aibo_leg_joints(self.CENTER_POS)
-        print "CENTER_POS Waiting for 3 seconds.."
+        rospy.loginfo("CENTER_POS Waiting for 3 seconds..")
         time.sleep(3)
 
         self.move_aibo_leg_joints(self.CENTER_POS)
-        print "CENTER_POS Waiting for 3 seconds.."
+        rospy.loginfo("CENTER_POS Waiting for 3 seconds..")
         time.sleep(3)
         rospy.loginfo("Aibo Ready...")
 
 if __name__ == "__main__":
+    rospy.init_node('aibo_jointmover_demo', anonymous=True)
     aibo_jointmover_object = AiboJointMover()
     aibo_jointmover_object.movement_random_loop()
 
