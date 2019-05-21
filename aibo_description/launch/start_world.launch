@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <launch>
-  <include file="$(find aibo_description)/launch/aibo_tc_start_world.launch"/>
+
+    <arg name="put_robot_in_world" default="false" />
+    <arg name="put_robot_in_world_package" default="" />
+    <arg name="put_robot_in_world_launch" default="" />
+
+    <include file="$(find aibo_description)/launch/aibo_tc_start_world.launch"/>
+
+
+    <group if="$(arg put_robot_in_world)">
+        <include file="$(eval find(put_robot_in_world_package) + '/launch/' + put_robot_in_world_launch)"/>
+    </group>
 </launch>
