@@ -3,7 +3,7 @@
 
     <arg name="put_robot_in_world" default="true" />
     <arg name="put_robot_in_world_package" default="aibo_description" />
-    <arg name="put_robot_in_world_launch" default="put_aibo_in_world.launch" />
+    <arg name="put_robot_in_world_launch" default="put_robot_in_world.launch" />
 
     <include file="$(find aibo_description)/launch/start_world.launch">
         <arg name="put_robot_in_world" value="$(arg put_robot_in_world)" />
