@@ -1,5 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <launch>
-  <include file="$(find aibo_description)/launch/aibo_complete_v2.launch"/>
+
+    <arg name="x" default="0.0" />
+    <arg name="y" default="0.0" />
+    <arg name="z" default="0.0" />
+    <arg name="roll" default="0.0"/>
+    <arg name="pitch" default="0.0"/>
+    <arg name="yaw" default="0.0"/>
+
+
+  <include file="$(find aibo_description)/launch/aibo_complete_v2.launch">
+        <arg name="x" value="$(arg x)" />
+        <arg name="y" value="$(arg y)" />
+        <arg name="z" value="$(arg z)" />
+        <arg name="roll" value="$(arg roll)"/>
+        <arg name="pitch" value="$(arg pitch)"/>
+        <arg name="yaw" value="$(arg yaw)" />
+  </include>
   <node name="init_aibo_position" pkg="aibo_description" type="init_aibo.py" output="screen"/>
 </launch>

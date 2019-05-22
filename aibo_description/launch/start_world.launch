@@ -5,10 +5,24 @@
     <arg name="put_robot_in_world_package" default="" />
     <arg name="put_robot_in_world_launch" default="" />
 
+    <arg name="x" default="-1.5" />
+    <arg name="y" default="-2.8" />
+    <arg name="z" default="0.15" />
+    <arg name="roll" default="0"/>
+    <arg name="pitch" default="0"/>
+    <arg name="yaw" default="0.7"/>
+
     <include file="$(find aibo_description)/launch/aibo_tc_start_world.launch"/>
 
 
     <group if="$(arg put_robot_in_world)">
-        <include file="$(eval find(put_robot_in_world_package) + '/launch/' + put_robot_in_world_launch)"/>
+        <include file="$(eval find(put_robot_in_world_package) + '/launch/' + put_robot_in_world_launch)">
+            <arg name="x" value="$(arg x)" />
+            <arg name="y" value="$(arg y)" />
+            <arg name="z" value="$(arg z)" />
+            <arg name="roll" value="$(arg roll)"/>
+            <arg name="pitch" value="$(arg pitch)"/>
+            <arg name="yaw" value="$(arg yaw)" />
+        </include>
     </group>
 </launch>
